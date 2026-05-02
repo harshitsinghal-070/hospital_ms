@@ -1,0 +1,75 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ patient.name }} — MediCore{% endblock %}
+{% block topbar_title %}Patient Detail{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>{{ patient.name }}</h1>
+        <p>Patient ID #{{ patient.pk }} · Joined {{ patient.created_at|date:"F j, Y" }}</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'patient_edit' patient.pk %}" class="btn btn-outline-secondary">
+            <i class="bi bi-pencil me-2"></i>Edit
+        </a>
+        <a href="{% url 'appointment_add' %}" class="btn btn-primary">
+            <i class="bi bi-calendar-plus me-2"></i>Book Appointment
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="panel">
+            <div class="panel-header"><span class="panel-title">Personal Info</span></div>
+            <div class="panel-body">
+                <div style="text-align:center;margin-bottom:20px;">
+                    <div style="width:72px;height:72px;background:var(--primary-light);border-radius:50%;display:grid;place-items:center;color:var(--primary);font-weight:700;font-size:1.8rem;margin:0 auto 10px;">
+                        {{ patient.name|slice:":1"|upper }}
+                    </div>
+                    <div style="font-weight:700;font-size:1.05rem;">{{ patient.name }}</div>
+                </div>
+                <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">{{ patient.email }}</span></div>
+                <div class="detail-row"><span class="detail-label">Phone</span><span class="detail-value mono">{{ patient.phone }}</span></div>
+                <div class="detail-row"><span class="detail-label">Date of Birth</span><span class="detail-value">{{ patient.date_of_birth }} ({{ patient.age }} yrs)</span></div>
+                <div class="detail-row"><span class="detail-label">Blood Group</span><span class="detail-value"><span class="badge-status badge-available">{{ patient.blood_group }}</span></span></div>
+                <div class="detail-row"><span class="detail-label">Address</span><span class="detail-value">{{ patient.address }}</span></div>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a href="{% url 'patient_delete' patient.pk %}" class="btn btn-outline-danger w-100">
+                <i class="bi bi-trash me-2"></i>Delete Patient
+            </a>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Appointment History ({{ appointments.count }})</span>
+            </div>
+            <div style="overflow-x:auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Doctor</th><th>Date</th><th>Time</th><th>Reason</th><th>Status</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for a in appointments %}
+                        <tr>
+                            <td><strong>Dr. {{ a.doctor.name }}</strong><br><small class="text-muted">{{ a.doctor.get_specialization_display }}</small></td>
+                            <td class="mono">{{ a.date }}</td>
+                            <td class="mono">{{ a.time }}</td>
+                            <td>{{ a.reason|truncatechars:40 }}</td>
+                            <td><span class="badge-status badge-{{ a.status }}">{{ a.get_status_display }}</span></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="empty-state"><i class="bi bi-calendar-x d-block"></i>No appointments yet</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

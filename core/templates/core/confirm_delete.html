@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% block title %}Delete {{ type }} — MediCore{% endblock %}
+{% block topbar_title %}Confirm Delete{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="panel" style="border-color:#fecaca;">
+            <div class="panel-header" style="background:#fff5f5;">
+                <span class="panel-title" style="color:var(--danger);">
+                    <i class="bi bi-exclamation-triangle me-2"></i>Confirm Deletion
+                </span>
+            </div>
+            <div class="panel-body text-center">
+                <div style="font-size:3rem;margin-bottom:16px;">🗑️</div>
+                <h5 style="font-weight:700;margin-bottom:8px;">Delete {{ type }}?</h5>
+                <p style="color:var(--text-muted);margin-bottom:24px;">
+                    You are about to permanently delete <strong>{{ object }}</strong>.<br>
+                    This action cannot be undone.
+                </p>
+                <form method="post" class="d-flex gap-2 justify-content-center">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="bi bi-trash me-2"></i>Yes, Delete
+                    </button>
+                    <a href="javascript:history.back()" class="btn btn-outline-secondary px-4">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

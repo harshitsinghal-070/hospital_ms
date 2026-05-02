@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+{% block title %}Patients — MediCore{% endblock %}
+{% block topbar_title %}Patients{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Patients</h1>
+        <p>{{ patients.count }} record{{ patients.count|pluralize }} found</p>
+    </div>
+    <a href="{% url 'patient_add' %}" class="btn btn-primary">
+        <i class="bi bi-person-plus me-2"></i>Add Patient
+    </a>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <span class="panel-title">All Patients</span>
+        <form method="get" class="search-bar" style="width:260px;">
+            <i class="bi bi-search"></i>
+            <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search name or email…">
+        </form>
+    </div>
+    <div style="overflow-x:auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Blood</th>
+                    <th>Age</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in patients %}
+                <tr>
+                    <td class="mono text-muted">{{ p.pk }}</td>
+                    <td>
+                        <a href="{% url 'patient_detail' p.pk %}" style="font-weight:600;text-decoration:none;color:var(--dark);">
+                            {{ p.name }}
+                        </a>
+                    </td>
+                    <td>{{ p.email }}</td>
+                    <td class="mono">{{ p.phone }}</td>
+                    <td><span class="badge-status badge-available">{{ p.blood_group }}</span></td>
+                    <td>{{ p.age }} yrs</td>
+                    <td class="mono text-muted">{{ p.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <a href="{% url 'patient_detail' p.pk %}" class="btn btn-sm btn-outline-secondary" title="View">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{% url 'patient_edit' p.pk %}" class="btn btn-sm btn-outline-secondary" title="Edit">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{% url 'patient_delete' p.pk %}" class="btn btn-sm btn-outline-danger" title="Delete">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">
+                        <div class="empty-state">
+                            <i class="bi bi-person-x d-block"></i>
+                            No patients found.
+                            {% if not query %}<a href="{% url 'patient_add' %}">Add one now →</a>{% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

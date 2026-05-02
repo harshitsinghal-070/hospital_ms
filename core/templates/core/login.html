@@ -1,0 +1,37 @@
+{% extends 'core/base.html' %}
+{% block title %}Login — MediCore{% endblock %}
+
+{% block auth_content %}
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="text-center mb-4">
+            <div style="font-size:2.5rem;margin-bottom:8px;">🏥</div>
+            <h4 style="color:#fff;font-weight:700;margin-bottom:4px;">MediCore HMS</h4>
+            <p style="color:#64748b;font-size:0.85rem;">Sign in to continue</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-danger mb-3" style="background:#451a1a;color:#fca5a5;border:none;">
+                <i class="bi bi-exclamation-triangle me-2"></i>{{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control" placeholder="Enter username" required autofocus>
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100" style="padding:11px;font-weight:600;">
+                Sign In
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

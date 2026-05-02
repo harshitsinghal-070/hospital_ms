@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+{% block title %}Doctors — MediCore{% endblock %}
+{% block topbar_title %}Doctors{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Doctors</h1>
+        <p>{{ doctors.count }} doctor{{ doctors.count|pluralize }} registered</p>
+    </div>
+    <a href="{% url 'doctor_add' %}" class="btn btn-primary">
+        <i class="bi bi-person-plus me-2"></i>Add Doctor
+    </a>
+</div>
+
+<div class="panel">
+    <div class="panel-header">
+        <span class="panel-title">Medical Staff</span>
+        <form method="get" class="search-bar" style="width:260px;">
+            <i class="bi bi-search"></i>
+            <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search name or specialty…">
+        </form>
+    </div>
+    <div style="overflow-x:auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Experience</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in doctors %}
+                <tr>
+                    <td class="mono text-muted">{{ d.pk }}</td>
+                    <td>
+                        <a href="{% url 'doctor_detail' d.pk %}" style="font-weight:600;text-decoration:none;color:var(--dark);">
+                            Dr. {{ d.name }}
+                        </a>
+                    </td>
+                    <td>{{ d.get_specialization_display }}</td>
+                    <td>{{ d.email }}</td>
+                    <td class="mono">{{ d.phone }}</td>
+                    <td>{{ d.experience_years }} yr{{ d.experience_years|pluralize }}</td>
+                    <td>
+                        {% if d.available %}
+                        <span class="badge-status badge-available">Available</span>
+                        {% else %}
+                        <span class="badge-status badge-unavailable">Unavailable</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <a href="{% url 'doctor_detail' d.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+                            <a href="{% url 'doctor_edit' d.pk %}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                            <a href="{% url 'doctor_delete' d.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">
+                        <div class="empty-state">
+                            <i class="bi bi-person-badge d-block"></i>
+                            No doctors found.
+                            {% if not query %}<a href="{% url 'doctor_add' %}">Add one now →</a>{% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
